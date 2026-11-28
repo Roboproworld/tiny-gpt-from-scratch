@@ -523,7 +523,19 @@ def cross_entropy_loss(probs, targets):
 def derive_dlogits_on_paper():
     """Return a string summarizing the derivation of dL/dlogits for mean cross-entropy."""
     # TODO: return a short written derivation ending in dL/dlogits = (probs - onehot(targets)) / B
-    return " J= (probs-onehot(y)/B)"
+    return (
+        "Derivation of dL/dlogits for mean cross-entropy loss:\n"
+        "1. Forward pass (for a batch of size B):\n"
+        "   - Softmax probabilities: probs_i,k = exp(logits_i,k) / sum_j exp(logits_i,j)\n"
+        "   - Single-example loss (target y_i): L_i = -log(probs_i,y_i) = -logits_i,y_i + log(sum_j exp(logits_i,j))\n"
+        "   - Mean batch loss: L = (1 / B) * sum_i L_i\n"
+        "2. Derivative of L_i with respect to logits_i,k:\n"
+        "   - d(-logits_i,y_i) / d(logits_i,k) = -1 if k == y_i else 0  (i.e., -onehot(targets)_i,k)\n"
+        "   - d(log(sum_j exp(logits_i,j))) / d(logits_i,k) = exp(logits_i,k) / sum_j exp(logits_i,j) = probs_i,k\n"
+        "   - Combining both terms: dL_i / d(logits_i,k) = probs_i,k - onehot(targets)_i,k\n"
+        "3. Average over the batch of size B:\n"
+        "   dL/dlogits = (probs - onehot(targets)) / B"
+    )
 
 # Step 67 - compute_dlogits
 def compute_dlogits(probs, targets):
