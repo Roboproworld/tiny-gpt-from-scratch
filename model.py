@@ -546,11 +546,27 @@ def compute_dlogits(probs, targets):
         result[i,targets[i]] -=1
     return result / probs.shape[0]
 
-# Step 68 - derive_dw_on_paper (not yet solved)
-# TODO: implement
+# Step 68 - derive_dw_on_paper
+def derive_dw_on_paper():
+    """Return a short written derivation of dL/dW for the lookup-as-matmul forward."""
+    # TODO: return a fixed multi-line string describing the scatter-add 
+    return (
+        "Forward pass: logits = X @ W, where X = onehot(x) selects row W[x[i]] for each example i.\n"
+        "Backward pass: by the chain rule for matrix multiplication, dW = X.T @ dlogits.\n"
+        "Since each row of X has a single 1 at index x[i], row i of dlogits is added into row x[i] of dW.\n"
+        "Formula: dW[v] = sum_{i : x[i] == v} dlogits[i]  (equivalently, dW = onehot(x).T @ dlogits)."
+    )
 
-# Step 69 - compute_dw_scatter_add (not yet solved)
-# TODO: implement
+# Step 69 - compute_dw_scatter_add
+import numpy as np
+
+def compute_dw_scatter_add(ids, dlogits, vocab_size):
+    """Scatter-add dlogits rows into dW at positions given by ids."""
+    # TODO: build a (vocab_size, vocab_size) dW and accumulate dlogits[b] into row ids[b].
+    dw = np.zeros((vocab_size,dlogits.shape[1]))
+    
+    np.add.at(dw,ids,dlogits)
+    return dw
 
 # Step 70 - sgd_update_w (not yet solved)
 # TODO: implement
