@@ -934,8 +934,15 @@ def apply_output_projection(attn_out, w_o):
     # TODO: return attn_out projected through w_o to shape (B, T, d_model)
     return matmul(attn_out,w_o)
 
-# Step 110 - output_projection_backward (not yet solved)
-# TODO: implement
+# Step 110 - output_projection_backward
+def output_projection_backward(d_proj, cache):
+    """Backprop through proj = attn_out @ w_o. Return {'d_attn_out', 'dw_o'}."""
+    # TODO: backprop through proj = attn_out @ w_o, return gradients for attn_out and w_o
+    attn_out = cache['attn_out']
+    w_o = cache['w_o']
+    d_attn_out = matmul(d_proj, np.swapaxes(w_o, -1, -2))
+    dw_o = np.sum(np.swapaxes(attn_out, -1, -2) @ d_proj, axis=0)
+    return {'d_attn_out': d_attn_out, 'dw_o': dw_o}
 
 # Step 111 - attention_value_backward (not yet solved)
 # TODO: implement
