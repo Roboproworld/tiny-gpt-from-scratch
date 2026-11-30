@@ -824,8 +824,13 @@ def create_positional_embedding(block_size, d_model, scale=0.02):
     w = make_2d_random(block_size,d_model,seed=None)
     return scale_w_small(w,scale)
 
-# Step 96 - slice_positional_embedding (not yet solved)
-# TODO: implement
+# Step 96 - slice_positional_embedding
+import numpy as np
+
+def slice_positional_embedding(positional_matrix, seq_len):
+    """Return the first seq_len rows of the positional embedding matrix."""
+    # TODO: return the leading seq_len rows of positional_matrix as a (seq_len, d_model) array.
+    return slice_subblock(positional_matrix,0,seq_len,0,positional_matrix.shape[1])
 
 # Step 97 - add_token_and_positional_embeddings (not yet solved)
 # TODO: implement
