@@ -1129,8 +1129,11 @@ def transpose_heads_to_back(x_heads):
     # TODO: move the heads axis back so the result has shape (B, T, n_heads, d_head).
     return np.swapaxes(x_heads, -2,-3)
 
-# Step 127 - get_multihead_output_sequence_length (not yet solved)
-# TODO: implement
+# Step 127 - get_multihead_output_sequence_length
+def get_multihead_output_sequence_length(x_heads_back):
+    """Return T from a (B, T, n_heads, d_head) tensor."""
+    # TODO: read the sequence-length dimension from x_heads_back's shape
+    return get_array_shape(x_heads_back)[1]
 
 # Step 128 - merge_heads_to_d_model (not yet solved)
 # TODO: implement
