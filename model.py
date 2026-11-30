@@ -542,8 +542,8 @@ def compute_dlogits(probs, targets):
     """Gradient of mean cross-entropy w.r.t. logits. probs: (B,V), targets: (B,)."""
     # TODO: return dL/dlogits of shape (B, V) averaged over the batch.
     result = probs.copy()
-    for i in range(probs.shape[0]):
-        result[i,targets[i]] -=1
+    rows = np.arange(probs.shape[0])
+    result[rows,targets] -=1
     return result / probs.shape[0]
 
 # Step 68 - derive_dw_on_paper
